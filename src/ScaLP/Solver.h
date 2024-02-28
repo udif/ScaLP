@@ -283,7 +283,7 @@ namespace ScaLP
   ScaLP::Solver &operator<<(ScaLP::Solver &s,ScaLP::Constraint&& o);
 
   ScaLP::Constraint operator>>=(const ScaLP::Constraint& i,const ScaLP::Constraint& c);
-  #define then >>=
+  //#define then >>=
 
 }
 
