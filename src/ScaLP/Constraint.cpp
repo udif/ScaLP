@@ -243,6 +243,7 @@ bool ScaLP::Constraint::isFeasible(const ScaLP::Result& sol)
     case ScaLP::Constraint::type::C3:
       return relationTrue(lbound,lrel,t) and relationTrue(t,rrel,ubound);
   }
+  throw(ScaLP::Exception("ScaLP::Constraint::isFeasible : Unhandled Case"));
 }
 
 std::ostream& ScaLP::operator<<(std::ostream& os, const ScaLP::Constraint &c)

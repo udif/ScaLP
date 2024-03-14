@@ -1,10 +1,16 @@
 
 #pragma once
+// Magic tricks to have CPLEX behave well:
+#ifndef IL_STD
+#define IL_STD
+#endif
+#include <cstring>
+#include <ilcplex/ilocplex.h>
+ILOSTLBEGIN
+// End magic tricks
 
 #include <map>
 #include <vector>
-
-#include <ilcplex/ilocplex.h>
 
 #include <ScaLP/SolverBackend.h>
 
@@ -14,27 +20,8 @@ namespace ScaLP
   {
     public:
       SolverCPLEX();
-      ~SolverCPLEX()
-      {
-        try
-        {
-          env.end();
-          if(startVar!=nullptr)
-          {
-            startVar->end();
-            delete startVar;
-          }
-          if(startVal!=nullptr)
-          {
-            startVal->end();
-            delete startVal;
-          }
-        }
-        catch(IloCplex::Exception& e)
-        {
-          throw ScaLP::Exception(e.getMessage());
-        }
-      };
+      ~SolverCPLEX();
+
 
       // basic functions
       virtual bool addVariable(const ScaLP::Variable& v) override;

@@ -5,19 +5,21 @@
 #include <ScaLP/Result.h>
 
 #include <tuple>
+#include <ScaLP/Exception.h>
 
 ScaLP::SolverBackend* newSolverCPLEX()
 {
+    std::cout << "newSolverCPLEX 12" << std::endl;
   return new ScaLP::SolverCPLEX();
 }
 
 ScaLP::SolverBackend* ScaLP::newSolverCPLEX()
 {
+    std::cout << "newSolverCPLEX 15" << std::endl;
   return ::newSolverCPLEX();
 }
 
-ScaLP::SolverCPLEX::SolverCPLEX()
-  :env(IloEnv()), model(IloModel(env))
+ScaLP::SolverCPLEX::SolverCPLEX() try : env(IloEnv()), model(IloModel(env))
 {
   name="CPLEX";
   this->features.lp=true;
@@ -27,6 +29,31 @@ ScaLP::SolverCPLEX::SolverCPLEX()
   this->features.indicators=true;
   this->features.logical=false;
   this->features.warmstart=true;
+
+  std::cout << "I'm a CPLEX-Solver" << std::endl;
+}
+catch (IloException& e){
+    cout << e <<endl;
+    throw(ScaLP::Exception("Error creating CPLEX-Solver - Concert / CPLEX Exeption !"));
+}catch (...) {
+    throw(ScaLP::Exception("Error creating CPLEX-Solver - Other Exception!"));
+}
+
+ScaLP::SolverCPLEX::~SolverCPLEX() {
+    try {
+        env.end();
+        if (startVar != nullptr) {
+            startVar->end();
+            delete startVar;
+        }
+        if (startVal != nullptr) {
+            startVal->end();
+            delete startVal;
+        }
+    }
+    catch (IloException& e) {
+        throw (ScaLP::Exception(e.getMessage()));
+    }
 }
 
 static IloNumVar::Type mapVariableType(const ScaLP::Variable& v)
@@ -67,6 +94,7 @@ IloExpr ScaLP::SolverCPLEX::mapTerm(const ScaLP::Term& t)
 
 IloConstraint ScaLP::SolverCPLEX::createRange(double d, ScaLP::relation rel,const ScaLP::Term& t)
 {
+
   switch(rel)
   {
     case ScaLP::relation::MORE_EQ_THAN:
@@ -76,6 +104,9 @@ IloConstraint ScaLP::SolverCPLEX::createRange(double d, ScaLP::relation rel,cons
     case ScaLP::relation::EQUAL:
       return d==mapTerm(t);
   }
+
+  throw(ScaLP::Exception("Unhandled..."));
+
 }
 IloConstraint ScaLP::SolverCPLEX::createRange(const ScaLP::Term& t, ScaLP::relation rel,double d)
 {
@@ -88,10 +119,14 @@ IloConstraint ScaLP::SolverCPLEX::createRange(const ScaLP::Term& t, ScaLP::relat
     case ScaLP::relation::EQUAL:
       return mapTerm(t)==d;
   }
+
+  throw(ScaLP::Exception("Unhandled..."));
+
 }
 
 IloConstraint ScaLP::SolverCPLEX::createConstraint3(const ScaLP::Constraint& c)
 {
+    throw(ScaLP::Exception("createConstraint3"));
   if(c.lrel==ScaLP::relation::LESS_EQ_THAN && c.rrel==ScaLP::relation::LESS_EQ_THAN)
   { // a <= x <= b
     return c.lbound <= mapTerm(c.term) <= c.ubound;
@@ -102,6 +137,7 @@ IloConstraint ScaLP::SolverCPLEX::createConstraint3(const ScaLP::Constraint& c)
     //return c.lbound >= mapTerm(c.term) >= c.ubound;
     return c.ubound <= mapTerm(c.term) <= c.lbound;
   }
+  throw(ScaLP::Exception("Unhandled..."));
 }
 
 IloConstraint ScaLP::SolverCPLEX::convertConstraint(const ScaLP::Constraint &c)
@@ -346,6 +382,7 @@ void ScaLP::SolverCPLEX::setAbsoluteMIPGap(double d)
 
 void ScaLP::SolverCPLEX::setStartValues(const ScaLP::Result& start)
 {
+    throw(ScaLP::Exception("setStartValues"));
   // cleanup old values
   if(startVar!=nullptr)
   {
@@ -369,3 +406,4 @@ void ScaLP::SolverCPLEX::setStartValues(const ScaLP::Result& start)
     startVal->add(p.second);
   }
 }
+

@@ -2,11 +2,11 @@
 
 #include <ScaLP/SolverBackend.h>
 
-extern "C"
-{
+//extern "C"
+//{
   // create a new SolverBackend using CPLEX
   ScaLP::SolverBackend* newSolverCPLEX();
-}
+//}
 
 namespace ScaLP
 {

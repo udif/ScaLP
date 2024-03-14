@@ -4,10 +4,10 @@
 #include <algorithm>
 
 // directory handling
-static bool directoryExists(const std::string& s)
-{
-  return false;
-}
+//static bool directoryExists(const std::string& s)
+//{
+//  return false;
+//}
 
 static bool createDirectory(const std::string& d)
 {

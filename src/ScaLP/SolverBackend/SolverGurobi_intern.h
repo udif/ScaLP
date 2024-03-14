@@ -32,9 +32,9 @@ namespace ScaLP
 
     private:
       // map some values
-      char variableType(ScaLP::VariableType t);
+      static char variableType(ScaLP::VariableType t);
       GRBLinExpr mapTerm(ScaLP::Term t);
-      double mapValue(double d);
+      static double mapValue(double d);
 
       GRBEnv environment;
       GRBModel model;
