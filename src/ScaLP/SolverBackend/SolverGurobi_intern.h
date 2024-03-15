@@ -15,20 +15,20 @@ namespace ScaLP
       SolverGurobi();
 
       // basic functions
-      virtual bool addVariable(const ScaLP::Variable& v) override;
-      virtual bool addVariables(const ScaLP::VariableSet& vs) override;
-      virtual bool addConstraint(const ScaLP::Constraint& con) override;
-      virtual bool setObjective(ScaLP::Objective o) override;
-      virtual std::pair<ScaLP::status,ScaLP::Result> solve() override;
-      virtual void reset() override;
-      virtual void setConsoleOutput(bool verbose) override;
-      virtual void setTimeout(long timeout) override;
-      virtual void setIntFeasTol(double intFeasTol) override;
-      virtual void presolve(bool presolve) override;
-      virtual void setThreads(unsigned int t) override;
-      virtual void setRelativeMIPGap(double d) override;
-      virtual void setAbsoluteMIPGap(double d) override;
-      virtual void setStartValues(const ScaLP::Result& start) override;
+      bool addVariable(const ScaLP::Variable& v) override;
+      bool addVariables(const ScaLP::VariableSet& vs) override;
+      bool addConstraint(const ScaLP::Constraint& con) override;
+      bool setObjective(ScaLP::Objective o) override;
+      std::pair<ScaLP::status,ScaLP::Result> solve() override;
+      void reset() override;
+      void setConsoleOutput(bool verbose) override;
+      void setTimeout(long timeout) override;
+      void setIntFeasTol(double intFeasTol) override;
+      void presolve(bool presolve) override;
+      void setThreads(unsigned int t) override;
+      void setRelativeMIPGap(double d) override;
+      void setAbsoluteMIPGap(double d) override;
+      void setStartValues(const ScaLP::Result& start) override;
 
     private:
       // map some values

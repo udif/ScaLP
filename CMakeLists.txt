@@ -56,8 +56,8 @@ endif()
 #################
 find_package(CPLEX)
 find_package(Gurobi)
+find_package(SCIP)
 #find_package(LPSolve)
-#find_package(SCIP)
 
 ###############################
 # Project Include Directories #
@@ -143,8 +143,8 @@ endif(USE_CPLEX)
 # SCIP
 if(USE_SCIP)
   add_library(ScaLP-SCIP ${LIBRARY_TYPE} src/ScaLP/SolverBackend/SolverSCIP.cpp)
-  include_directories(ScaLP-SCIP PUBLIC ${SCIP_H})
-  target_link_libraries(ScaLP-SCIP ${SCIP_LIB} ${SOPLEX_LIB} ${Z_LIB} ScaLP)
+  include_directories(ScaLP-SCIP PUBLIC ${SCIP_INCLUDE_DIRS})
+  target_link_libraries(ScaLP-SCIP ${SCIP_LIBRARIES} ScaLP)
   list(APPEND BACKEND_TARGETS ScaLP-SCIP)
   list(APPEND BACKEND_HEADERS src/ScaLP/SolverBackend/SolverSCIP.h)
 endif()

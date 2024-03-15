@@ -2,6 +2,7 @@
 # This module finds the Gurobi solver
 
 if(NOT GUROBI_ROOT_DIR)
+    message(STATUS "Gurobi Root Dir not set by user, trying default: /opt/gurobi/gurobi810/linux64/")
     set(GUROBI_ROOT_DIR "/opt/gurobi/gurobi810/linux64/" CACHE PATH "Path to Gurobi-installation-directory")
 endif()
 

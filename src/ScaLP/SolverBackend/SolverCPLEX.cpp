@@ -9,13 +9,11 @@
 
 ScaLP::SolverBackend* newSolverCPLEX()
 {
-    std::cout << "newSolverCPLEX 12" << std::endl;
   return new ScaLP::SolverCPLEX();
 }
 
 ScaLP::SolverBackend* ScaLP::newSolverCPLEX()
 {
-    std::cout << "newSolverCPLEX 15" << std::endl;
   return ::newSolverCPLEX();
 }
 
@@ -30,7 +28,6 @@ ScaLP::SolverCPLEX::SolverCPLEX() try : env(IloEnv()), model(IloModel(env))
   this->features.logical=false;
   this->features.warmstart=true;
 
-  std::cout << "I'm a CPLEX-Solver" << std::endl;
 }
 catch (IloException& e){
     cout << e <<endl;
@@ -65,21 +62,18 @@ static IloNumVar::Type mapVariableType(const ScaLP::Variable& v)
     case ScaLP::VariableType::REAL: return IloNumVar::Float;
     default: throw ScaLP::Exception("Variable type not implemented yet.");
   }
-  return ILOINT;
 }
 
 bool ScaLP::SolverCPLEX::addVariable(const ScaLP::Variable& v)
 {
-  bool r=false;
   try{
     auto p = variables.emplace(v,IloNumVar(env,v->getLowerBound(), v->getUpperBound(),mapVariableType(v),v->getName().c_str()));
-    r=p.second;
+    return p.second;
   }
   catch(IloException& e)
   {
     throw ScaLP::Exception(e.getMessage());
   }
-  return r;
 }
 
 IloExpr ScaLP::SolverCPLEX::mapTerm(const ScaLP::Term& t)
@@ -94,7 +88,6 @@ IloExpr ScaLP::SolverCPLEX::mapTerm(const ScaLP::Term& t)
 
 IloConstraint ScaLP::SolverCPLEX::createRange(double d, ScaLP::relation rel,const ScaLP::Term& t)
 {
-
   switch(rel)
   {
     case ScaLP::relation::MORE_EQ_THAN:
@@ -104,10 +97,9 @@ IloConstraint ScaLP::SolverCPLEX::createRange(double d, ScaLP::relation rel,cons
     case ScaLP::relation::EQUAL:
       return d==mapTerm(t);
   }
-
   throw(ScaLP::Exception("Unhandled..."));
-
 }
+
 IloConstraint ScaLP::SolverCPLEX::createRange(const ScaLP::Term& t, ScaLP::relation rel,double d)
 {
   switch(rel)
@@ -119,14 +111,11 @@ IloConstraint ScaLP::SolverCPLEX::createRange(const ScaLP::Term& t, ScaLP::relat
     case ScaLP::relation::EQUAL:
       return mapTerm(t)==d;
   }
-
   throw(ScaLP::Exception("Unhandled..."));
-
 }
 
 IloConstraint ScaLP::SolverCPLEX::createConstraint3(const ScaLP::Constraint& c)
 {
-    throw(ScaLP::Exception("createConstraint3"));
   if(c.lrel==ScaLP::relation::LESS_EQ_THAN && c.rrel==ScaLP::relation::LESS_EQ_THAN)
   { // a <= x <= b
     return c.lbound <= mapTerm(c.term) <= c.ubound;
@@ -205,7 +194,6 @@ static ScaLP::status mapStatus(IloCplex::CplexStatus s,bool solution)
     case IloCplex::CplexStatus::InfOrUnbd:  return ScaLP::status::INFEASIBLE_OR_UNBOUND;
     default: return ScaLP::status::UNKNOWN;
   }
-  return ScaLP::status::UNKNOWN;
 }
 
 bool ScaLP::SolverCPLEX::setObjective(ScaLP::Objective o)
@@ -247,10 +235,10 @@ std::pair<ScaLP::status,ScaLP::Result> ScaLP::SolverCPLEX::solve()
     if(not verbose) cplex.setOut(env.getNullStream());
     
     // set threads
-    if(threads>0) cplex.setParam(IloCplex::Threads,threads);
+    if(threads>0) cplex.setParam(IloCplex::Threads,(int)threads);
 
     // set time limit
-    if(timeout>0) cplex.setParam(IloCplex::TiLim,timeout);
+    if(timeout>0) cplex.setParam(IloCplex::TiLim,(double)timeout);
 
     // simplify model if possible
     if(presolving)
@@ -353,14 +341,7 @@ void ScaLP::SolverCPLEX::setTimeout(long timeout)
 
 void ScaLP::SolverCPLEX::presolve(bool presolve)
 {
-  try
-  {
     this->presolving=presolve;
-  }
-  catch(IloException& e)
-  {
-    throw ScaLP::Exception(e.getMessage());
-  }
 }
 
 void ScaLP::SolverCPLEX::setThreads(unsigned int t)
@@ -382,7 +363,6 @@ void ScaLP::SolverCPLEX::setAbsoluteMIPGap(double d)
 
 void ScaLP::SolverCPLEX::setStartValues(const ScaLP::Result& start)
 {
-    throw(ScaLP::Exception("setStartValues"));
   // cleanup old values
   if(startVar!=nullptr)
   {

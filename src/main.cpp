@@ -46,11 +46,10 @@ void printSolution(ScaLP::status stat, ScaLP::Result &result) {
     std::cout << result << std::endl;
 }
 
-int main(int argc, char **argv) {
-
+void quickExample(std::initializer_list<std::string> ls){
     try {
-        ScaLP::Solver s{"CPLEX"};
-        s.quiet = true;
+        ScaLP::Solver s(ls);
+        s.quiet = false;
 
         ScaLP::Variable x1 = ScaLP::newBinaryVariable("x1");
         ScaLP::Variable x2 = ScaLP::newIntegerVariable("x2");
@@ -74,8 +73,11 @@ int main(int argc, char **argv) {
     }catch (ScaLP::Exception &e ){
         std::cout << e << std::endl;
     }
-    
-    return 0;
+}
+
+int main(int argc, char **argv) {
+
+    quickExample({"SCIP"});
 
     auto conf = parseCommandLine(argc, argv);
     if (std::get<1>(conf).empty()) return -1; // command line error (no file)
@@ -130,7 +132,6 @@ int main(int argc, char **argv) {
       std::cerr << "Unknown error: " << std::endl;
     }
 #endif
-
 
     return 0;
 }

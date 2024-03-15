@@ -61,8 +61,11 @@ namespace ScaLP {
 
             // load the constructor
             std::cout << "Loading Constructor!" << std::endl;
-            //*(void **) (&smartconstructor) = dlsym(handle, ("newSolver" + name).c_str());
-            *(void **) (&smartconstructor) = dlsym(handle, "_Z14newSolverCPLEXv");
+            if (name == "CPLEX") {
+                *(void **) (&smartconstructor) = dlsym(handle, "_Z14newSolverCPLEXv");
+            }else {
+                *(void **) (&smartconstructor) = dlsym(handle, ("newSolver" + name).c_str());
+            }
 
             // error handling
             const char *err = dlerror();
