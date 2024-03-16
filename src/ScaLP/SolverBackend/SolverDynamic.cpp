@@ -50,17 +50,14 @@ namespace ScaLP {
 
             dlerror(); // free error message
             handle = dlopen(("libScaLP-" + name + LIBRARY_SUFFIX).c_str(), RTLD_NOW);
-            std::cout << ("libScaLP-" + name + LIBRARY_SUFFIX).c_str() << std::endl;
 
             // could not load
             if (handle == nullptr) {
-                std::cerr << dlerror() << std::endl;
+                //std::cerr << dlerror() << std::endl;
                 continue;
             }
-            std::cout << ("Load libScaLP-" + name + LIBRARY_SUFFIX + ": Success!").c_str() << std::endl;
 
             // load the constructor
-            std::cout << "Loading Constructor!" << std::endl;
             if (name == "CPLEX") {
                 *(void **) (&smartconstructor) = dlsym(handle, "_Z14newSolverCPLEXv");
             }else {
@@ -70,8 +67,8 @@ namespace ScaLP {
             // error handling
             const char *err = dlerror();
             if (err != nullptr) {
-                std::cout << err << std::endl;
-                std::cout << "Error at -load the constructor- " << std::endl;
+                //std::cout << err << std::endl;
+                //std::cout << "Error at -load the constructor- " << std::endl;
                 dlclose(handle);
                 continue;
             } else {
@@ -102,12 +99,11 @@ namespace ScaLP {
         name = "Dynamic: " + back->name;
     }
 
-    SolverDynamic(std::list<std::string> lsa)
+    explicit SolverDynamic(std::list<std::string> lsa)
         : SolverDynamic({}, lsa) {
     }
 
     ~SolverDynamic() {
-        if (back != nullptr) delete back;
         dlclose(library);
     }
 

@@ -1,5 +1,5 @@
 # Find SCIP
-# This module finds the Gurobi solver
+# This module finds the SCIP solver
 
 if(NOT SCIP_ROOT_DIR)
     message(STATUS "SCIP Root Dir not set by user, trying default: /opt/scip/scip6.0.0/")
@@ -15,17 +15,17 @@ find_path(SCIP_INCLUDE_DIR scip/scip.h
 #message(STATUS "SCIP Headers: ${SCIP_INCLUDE_DIR}")
 
 find_library(SCIP_LIBRARY scip
-        HINTS ${SCIP_ROOT_DIR}/lib
+        HINTS ${SCIP_ROOT_DIR}/lib64
         )
 #message(STATUS "SCIP Library: ${SCIP_LIBRARY}")
 
 find_library(SOPLEX_LIBRARY soplex
-        HINTS ${SCIP_ROOT_DIR}/lib
+        HINTS ${SCIP_ROOT_DIR}/lib64
         )
 #message(STATUS "Soplex Library: ${SOPLEX_LIBRARY}")
 
 find_library(Z_LIBRARY z
-        HINTS ${SCIP_ROOT_DIR}/lib
+        HINTS ${SCIP_ROOT_DIR}/lib64
         )
 #message(STATUS "Z Library: ${Z_LIBRARY}")
 
@@ -39,7 +39,7 @@ IF (SCIP_FOUND)
     message(STATUS "Found SCIP version: ${SCIP_VERSION}")
     set(USE_SCIP ON CACHE BOOL "Switching SCIP on")
     SET(SCIP_INCLUDE_DIRS ${SCIP_INCLUDE_DIR})
-    SET(SCIP_LIBRARIES ${SCIP_LIBRARY} ${SOPLEX_LIBRARY} ${Z_LIBRARY})
+    SET(SCIP_LIBRARIES ${SCIP_LIBRARY} ${SCIP90_LIBRARY} ${SOPLEX_LIBRARY} ${Z_LIBRARY})
     IF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
 
     ENDIF (CMAKE_SYSTEM_NAME STREQUAL "Linux")

@@ -1,4 +1,4 @@
-cmake_minimum_required (VERSION 3.0)
+cmake_minimum_required (VERSION 3.5)
 
 project (ScaLP)
 
@@ -57,7 +57,7 @@ endif()
 find_package(CPLEX)
 find_package(Gurobi)
 find_package(SCIP)
-#find_package(LPSolve)
+find_package(LPSolve)
 
 ###############################
 # Project Include Directories #
@@ -152,8 +152,8 @@ endif()
 # LPSolve
 if(USE_LPSOLVE)
   add_library(ScaLP-LPSolve ${LIBRARY_TYPE} src/ScaLP/SolverBackend/SolverLPSolve.cpp)
-  include_directories(ScaLP-LPSolve PUBLIC ${LPSOLVE_H})
-  target_link_libraries(ScaLP-LPSolve ${LPSOLVE_LIB} ScaLP)
+  include_directories(ScaLP-LPSolve PUBLIC ${LPSOLVE_INCLUDE_DIRS})
+  target_link_libraries(ScaLP-LPSolve ${LPSOLVE_LIBRARIES} ScaLP)
   list(APPEND BACKEND_TARGETS ScaLP-LPSolve)
   list(APPEND BACKEND_HEADERS src/ScaLP/SolverBackend/SolverLPSolve.h)
 endif()

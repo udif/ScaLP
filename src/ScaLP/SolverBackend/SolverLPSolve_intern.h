@@ -2,7 +2,7 @@
 
 #include <ScaLP/SolverBackend.h>
 
-#include <lpsolve/lp_lib.h>
+#include <lp_lib.h>
 
 #include <string>
 #include <map>
