@@ -15,7 +15,7 @@ find_path(LPSOLVE_INCLUDE_DIR lp_lib.h
 #message(STATUS "LPSolve Headers: ${LPSOLVE_INCLUDE_DIR}")
 
 find_library(LPSOLVE_LIBRARY lpsolve55
-        HINTS ${LPSOLVE_ROOT_DIR}
+        HINTS ${LPSOLVE_ROOT_DIR}/lib
         )
 #message(STATUS "LPSolve Library: ${LPSOLVE_LIBRARY}")
 

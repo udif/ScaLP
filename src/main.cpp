@@ -77,7 +77,7 @@ void quickExample(std::initializer_list<std::string> ls){
 
 int main(int argc, char **argv) {
 
-    quickExample({"CPLEX"});
+    quickExample({"LPSolve"});
 
     auto conf = parseCommandLine(argc, argv);
     if (std::get<1>(conf).empty()) return -1; // command line error (no file)

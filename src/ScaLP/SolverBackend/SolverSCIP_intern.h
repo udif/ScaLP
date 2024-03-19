@@ -16,18 +16,18 @@ namespace ScaLP
   {
     public:
       SolverSCIP();
-      ~SolverSCIP();
+      ~SolverSCIP() override;
 
       // basic functions
-      virtual bool addVariable(const ScaLP::Variable& v) override;
-      virtual bool addConstraint(const ScaLP::Constraint& con) override;
-      virtual bool setObjective(ScaLP::Objective o) override;
-      virtual std::pair<ScaLP::status,ScaLP::Result> solve() override;
-      virtual void reset() override;
-      virtual void setConsoleOutput(bool verbose) override;
-      virtual void setTimeout(long timeout) override;
-      virtual void presolve(bool presolve) override;
-      virtual void setThreads(unsigned int t) override;
+      bool addVariable(const ScaLP::Variable& v) override;
+      bool addConstraint(const ScaLP::Constraint& con) override;
+      bool setObjective(ScaLP::Objective o) override;
+      std::pair<ScaLP::status,ScaLP::Result> solve() override;
+      void reset() override;
+      void setConsoleOutput(bool verbose) override;
+      void setTimeout(long timeout) override;
+      void presolve(bool presolve) override;
+      void setThreads(unsigned int t) override;
 
       SCIP *scip=nullptr;
       std::map<ScaLP::Variable,SCIP_VAR*> variables;
