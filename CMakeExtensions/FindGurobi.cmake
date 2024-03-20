@@ -8,27 +8,37 @@ endif()
 
 # Finds out which Gurobi Version is linked:
 string(REGEX MATCH "[0-9]+" GUROBI_VERSION "${GUROBI_ROOT_DIR}")
-string(SUBSTRING ${GUROBI_VERSION} 0 2 GUROBI_VERSION_SHORT)
+string(SUBSTRING ${GUROBI_VERSION} 0 2 GUROBI_VERSION_SHORT_1)
+string(SUBSTRING ${GUROBI_VERSION} 0 3 GUROBI_VERSION_SHORT_2)
 
 find_path(GUROBI_CPP_INCLUDE_DIR gurobi_c++.h
         HINTS ${GUROBI_ROOT_DIR}/include
+        $ENV{GUROBI_HOME}
         )
 #message(STATUS "Gurobi CPP Headers: ${GUROBI_CPP_INCLUDE_DIR}")
 
 find_path(GUROBI_C_INCLUDE_DIR gurobi_c.h
-        HINTS ${GUROBI_ROOT_DIR}/include
+        HINTS ${GUROBI_ROOT_DIR}
+        $ENV{GUROBI_HOME}
+        PATH_SUFFIXES include
         )
 #message(STATUS "Gurobi C Headers: ${GUROBI_C_INCLUDE_DIR}")
 
 find_library(GUROBI_CPP_LIBRARY gurobi_c++
-        HINTS ${GUROBI_ROOT_DIR}/lib
+        HINTS ${GUROBI_ROOT_DIR}
+        $ENV{GUROBI_HOME}
+        PATH_SUFFIXES lib
         )
 #message(STATUS "Gurobi CPP Library: ${GUROBI_CPP_LIBRARY}")
 
-find_library(GUROBI_C_LIBRARY libgurobi${GUROBI_VERSION_SHORT}.so
-        HINTS ${GUROBI_ROOT_DIR}/lib
+find_library(GUROBI_C_LIBRARY
+        NAMES gurobi${GUROBI_VERSION_SHORT_1} gurobi${GUROBI_VERSION_SHORT_2}
+        HINTS ${GUROBI_ROOT_DIR}
+        $ENV{GUROBI_HOME}
+        PATH_SUFFIXES lib
         )
-#message(STATUS "Gurobi C Library: ${GUROBI_C_LIBRARY}")
+message(STATUS "libgurobi${GUROBI_VERSION_SHORT_2}.so")
+message(STATUS "Gurobi C Library: ${GUROBI_C_LIBRARY}")
 
 include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args(Gurobi
@@ -37,7 +47,7 @@ find_package_handle_standard_args(Gurobi
         GUROBI_CPP_INCLUDE_DIR GUROBI_C_INCLUDE_DIR)
 
 IF (GUROBI_FOUND)
-    message(STATUS "Found Gurobi version: ${GUROBI_VERSION_SHORT}")
+    message(STATUS "Found Gurobi version: ${GUROBI_VERSION_SHORT_2}")
     set(USE_GUROBI ON CACHE BOOL "Switching Gurobi on")
     SET(GUROBI_INCLUDE_DIRS ${GUROBI_CPP_INCLUDE_DIR} ${GUROBI_C_INCLUDE_DIR})
     SET(GUROBI_LIBRARIES ${GUROBI_CPP_LIBRARY} ${GUROBI_C_LIBRARY})

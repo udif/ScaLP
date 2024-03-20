@@ -54,8 +54,8 @@ endif()
 #################
 # Find Packages #
 #################
-find_package(CPLEX)
 find_package(Gurobi)
+find_package(CPLEX)
 find_package(SCIP)
 find_package(LPSolve)
 
@@ -69,7 +69,7 @@ include_directories ("${PROJECT_SOURCE_DIR}/src")
 ###################
 # Deactivate C++11-abi?
 if(OLD_CXX_ABI) 
-  add_definitions(-D_GLIBCXX_USE_CXX11_ABI=0) 
+  add_definitions(-D_GLIBCXX_USE_CXX11_ABI=0)
 endif()
 
 # Shared Libraries
@@ -131,7 +131,7 @@ if(USE_GUROBI)
   list(APPEND BACKEND_HEADERS src/ScaLP/SolverBackend/SolverGurobi.h)
 endif(USE_GUROBI)
 
-#CPLEX
+# CPLEX
 if(USE_CPLEX)
   add_library(ScaLP-CPLEX ${LIBRARY_TYPE} src/ScaLP/SolverBackend/SolverCPLEX.cpp)
   include_directories(ScaLP-CPLEX PUBLIC ${CPLEX_INCLUDE_DIRS})

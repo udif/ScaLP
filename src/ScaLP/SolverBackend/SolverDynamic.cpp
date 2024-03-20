@@ -67,7 +67,7 @@ namespace ScaLP {
             // error handling
             const char *err = dlerror();
             if (err != nullptr) {
-                //std::cout << err << std::endl;
+                std::cout << err << std::endl;
                 //std::cout << "Error at -load the constructor- " << std::endl;
                 dlclose(handle);
                 continue;
