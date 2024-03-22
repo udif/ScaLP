@@ -1,0 +1,6 @@
+cmake . 
+-DCPLEX_ROOT_DIR=/opt/ibm/ILOG/CPLEX_Studio126/ 
+-DGUROBI_ROOT_DIR=/opt/gurobi/gurobi1001/linux64 
+-DSCIP_ROOT_DIR=/home/bkessler/Repositories/scip_install 
+-DLPSOLVE_ROOT_DIR=/home/bkessler/Repositories/LPSolve  
+-DCMAKE_INSTALL_PREFIX=/home/bkessler/Repositories/scalp_install/
