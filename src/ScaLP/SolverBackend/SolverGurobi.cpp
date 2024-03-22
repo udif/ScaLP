@@ -5,12 +5,10 @@
 #include <ScaLP/Exception.h>
 
 ScaLP::SolverBackend *newSolverGurobi() {
-    std::cout << "newSolverGurobi 10" << std::endl;
     return new ScaLP::SolverGurobi();
 }
 
 ScaLP::SolverBackend *ScaLP::newSolverGurobi() {
-    std::cout << "newSolverGurobi 14" << std::endl;
     return ::newSolverGurobi();
 }
 
@@ -29,8 +27,6 @@ try: environment(GRBEnv()), model(GRBModel(environment)) {
 #endif
     this->features.logical = false;
     this->features.warmstart = true;
-
-    std::cout << "I'm a Gurobi-Solver" << std::endl;
 
 }
 catch (GRBException &e) {
