@@ -10,7 +10,7 @@ endif()
 STRING(REGEX MATCH "[0-9]+\\.[0-9]+" LPSOLVE_VERSION ${LPSOLVE_ROOT_DIR})
 
 find_path(LPSOLVE_INCLUDE_DIR lp_lib.h
-        HINTS ${LPSOLVE_ROOT_DIR}/include
+        HINTS ${LPSOLVE_ROOT_DIR}/include ${LPSOLVE_ROOT_DIR}
         )
 #message(STATUS "LPSolve Headers: ${LPSOLVE_INCLUDE_DIR}")
 
