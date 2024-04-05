@@ -40,7 +40,7 @@ find_package_handle_standard_args(SCIP
         SCIP_LIBRARY SOPLEX_LIBRARY Z_LIBRARY
         SCIP_INCLUDE_DIR )
 
-message(STATUS "SCIP_FOUND: " ${SCIP_FOUND})
+#message(STATUS "SCIP_FOUND: " ${SCIP_FOUND})
 
 IF (SCIP_FOUND)
     message(STATUS "Found SCIP")

@@ -48,8 +48,8 @@ find_library(GUROBI_C_LIBRARY
         $ENV{GUROBI_HOME}
         PATH_SUFFIXES lib
         )
-message(STATUS "libgurobi${GUROBI_VERSION_SHORT_2}.so")
-message(STATUS "Gurobi C Library: ${GUROBI_C_LIBRARY}")
+#message(STATUS "libgurobi${GUROBI_VERSION_SHORT_2}.so")
+#message(STATUS "Gurobi C Library: ${GUROBI_C_LIBRARY}")
 
 include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args(Gurobi
@@ -65,6 +65,9 @@ IF (GUROBI_FOUND)
     IF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
 
     ENDIF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+ELSE()
+    unset(USE_GUROBI CACHE)
+    message(STATUS "Switching Gurobi off")
 ENDIF (GUROBI_FOUND)
 
 mark_as_advanced(GUROBI_CPP_INCLUDE_DIR GUROBI_C_INCLUDE_DIR GUROBI_CPP_LIBRARY GUROBI_C_LIBRARY)

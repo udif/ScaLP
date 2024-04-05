@@ -16,13 +16,13 @@ find_path(LPSOLVE_INCLUDE_DIR
         NAMES lp_lib.h
         HINTS ${LPSOLVE_ROOT_DIR}/include ${LPSOLVE_ROOT_DIR}
         )
-message(STATUS "LPSolve Headers: ${LPSOLVE_INCLUDE_DIR}")
+#message(STATUS "LPSolve Headers: ${LPSOLVE_INCLUDE_DIR}")
 
 find_library(LPSOLVE_LIBRARY
         NAMES lpsolve55
         HINTS ${LPSOLVE_ROOT_DIR}/lib ${LPSOLVE_ROOT_DIR}
         )
-message(STATUS "LPSolve Library: ${LPSOLVE_LIBRARY}")
+#message(STATUS "LPSolve Library: ${LPSOLVE_LIBRARY}")
 
 include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args(LPSolve
@@ -30,8 +30,8 @@ find_package_handle_standard_args(LPSolve
         LPSOLVE_LIBRARY
         LPSOLVE_INCLUDE_DIR )
 
-message(STATUS ${DEFAULT_MSG} " -- " ${LPSOLVE_LIBRARY} " -- " ${LPSOLVE_INCLUDE_DIR})
-message(STATUS "LPSOLVE_FOUND: " ${LPSOLVE_FOUND})
+#message(STATUS ${DEFAULT_MSG} " -- " ${LPSOLVE_LIBRARY} " -- " ${LPSOLVE_INCLUDE_DIR})
+#message(STATUS "LPSOLVE_FOUND: " ${LPSOLVE_FOUND})
 
 IF (LPSOLVE_FOUND)
     message(STATUS "Found LPSolve")
@@ -39,8 +39,10 @@ IF (LPSOLVE_FOUND)
     SET(LPSOLVE_INCLUDE_DIRS ${LPSOLVE_INCLUDE_DIR})
     SET(LPSOLVE_LIBRARIES ${LPSOLVE_LIBRARY})
     IF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
-
     ENDIF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+ELSE ()
+    unset(USE_LPSOLVE CACHE)
+    message(STATUS "Switching LPSolve off")
 ENDIF (LPSOLVE_FOUND)
 
 mark_as_advanced(LPSOLVE_INCLUDE_DIR LPSOLVE_LIBRARY)
