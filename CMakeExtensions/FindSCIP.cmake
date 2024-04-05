@@ -1,13 +1,18 @@
 # Find SCIP
 # This module finds the SCIP solver
 
-if(NOT SCIP_ROOT_DIR)
-    message(STATUS "SCIP Root Dir not set by user, trying default: /opt/scip/scip6.0.0/")
-    set(SCIP_ROOT_DIR "/opt/scip/scip6.0.0/" CACHE PATH "Path to SCIP-installation-directory")
-endif()
+#set(SCIP_LIBRARIES "" CACHE STRING "the paths to the scip libraries")
+unset(SCIP_LIBRARY CACHE)
+#set(SCIP_INCLUDE_DIRS "" CACHE STRING "the paths to the scip headers")
+unset(SCIP_INCLUDE_DIR CACHE)
+unset(SOPLEX_LIBRARY CACHE)
+unset(Z_LIBRARY CACHE)
 
-# Get Version Number of SCIP
-STRING(REGEX MATCH "[0-9]+\\.[0-9]+\\.[0-9]+" SCIP_VERSION ${SCIP_ROOT_DIR})
+if(NOT SCIP_ROOT_DIR)
+    message(STATUS "SCIP Root Dir not set by user.")
+else ()
+    message(STATUS "SCIP Root Dir set by user: " ${SCIP_ROOT_DIR})
+endif()
 
 find_path(SCIP_INCLUDE_DIR scip/scip.h
         HINTS ${SCIP_ROOT_DIR}/include
@@ -35,14 +40,18 @@ find_package_handle_standard_args(SCIP
         SCIP_LIBRARY SOPLEX_LIBRARY Z_LIBRARY
         SCIP_INCLUDE_DIR )
 
+message(STATUS "SCIP_FOUND: " ${SCIP_FOUND})
+
 IF (SCIP_FOUND)
-    message(STATUS "Found SCIP version: ${SCIP_VERSION}")
+    message(STATUS "Found SCIP")
     set(USE_SCIP ON CACHE BOOL "Switching SCIP on")
     SET(SCIP_INCLUDE_DIRS ${SCIP_INCLUDE_DIR})
     SET(SCIP_LIBRARIES ${SCIP_LIBRARY} ${SCIP90_LIBRARY} ${SOPLEX_LIBRARY} ${Z_LIBRARY})
     IF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
-
     ENDIF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+ELSE()
+    unset(USE_SCIP CACHE)
+    message(STATUS "Switching SCIP off")
 ENDIF (SCIP_FOUND)
 
 mark_as_advanced(SCIP_INCLUDE_DIR SCIP_LIBRARY SOPLEX_LIBRARY Z_LIBRARY)

@@ -8,8 +8,9 @@
 #  CPLEX_LIBRARIES          - library files
 
 if(NOT CPLEX_ROOT_DIR)
-    message(STATUS "CPLEX Root Dir not set by user, trying default: /opt/ibm/ILOG/CPLEX_Studio126/")
-    set(CPLEX_ROOT_DIR "/opt/ibm/ILOG/CPLEX_Studio126/" CACHE PATH "Path to CPLEX-installation-directory")
+    message(STATUS "CPLEX Root Dir not set by user.")
+else()
+    message(STATUS "CPLEX Root Dir set by user: " ${CPLEX_ROOT_DIR})
 endif()
 
 STRING(REGEX MATCH "[0-9]+" CPLEX_VERSION ${CPLEX_ROOT_DIR})

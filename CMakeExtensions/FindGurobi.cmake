@@ -1,10 +1,21 @@
 # Find Gurobi
 # This module finds the Gurobi solver
 
+unset(GUROBI_LIBRARY CACHE)
+#set(GUROBI_LIBRARIES "" CACHE STRING "the paths to the gurobi libraries")
+unset(GUROBI_INCLUDE_DIR CACHE)
+#set(GUROBI_INCLUDE_DIRS "" CACHE STRING "the paths to the gurobi headers")
+
 if(NOT GUROBI_ROOT_DIR)
-    message(STATUS "Gurobi Root Dir not set by user, trying default: /opt/gurobi/gurobi810/linux64/")
-    set(GUROBI_ROOT_DIR "/opt/gurobi/gurobi810/linux64/" CACHE PATH "Path to Gurobi-installation-directory")
+    message(STATUS "Gurobi Root Dir not set by user.")
+else ()
+    message(STATUS "Gurobi Root Dir set by user: " ${GUROBI_ROOT_DIR})
 endif()
+
+unset(GUROBI_CPP_INCLUDE_DIR CACHE)
+unset(GUROBI_C_INCLUDE_DIR CACHE)
+unset(GUROBI_CPP_LIBRARY CACHE)
+unset(GUROBI_C_LIBRARY CACHE)
 
 # Finds out which Gurobi Version is linked:
 string(REGEX MATCH "[0-9]+" GUROBI_VERSION "${GUROBI_ROOT_DIR}")

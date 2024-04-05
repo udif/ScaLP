@@ -77,10 +77,14 @@ void quickExample(std::initializer_list<std::string> ls){
 
 int main(int argc, char **argv) {
 
-    //quickExample({"Gurobi"});
-    //quickExample({"CPLEX"});
-    //quickExample({"SCIP"});
-    //quickExample({"LPSolve"});
+    std::cout << "-------------- GUROBI --------------" << std::endl;
+    quickExample({"Gurobi"});
+    std::cout << "-------------- CPLEX --------------" << std::endl;
+    quickExample({"CPLEX"});
+    std::cout << "-------------- SCIP --------------" << std::endl;
+    quickExample({"SCIP"});
+    std::cout << "-------------- LPSOLVE --------------" << std::endl;
+    quickExample({"LPSolve"});
 
     auto conf = parseCommandLine(argc, argv);
     if (std::get<1>(conf).empty()) return -1; // command line error (no file)

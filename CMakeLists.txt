@@ -35,10 +35,10 @@ option(BUILD_SCALP_EXECUTABLE "Build the scalp executable (no functionality yet)
 option(OLD_CXX_ABI "Build with an old C++-abi (activate if you get undefined references with '__cxx11')" OFF)
 option(EXPERIMENTAL_PARSER "Build with a experimental lp-parser" OFF)
 
-set(SCIP_LIBRARIES "" CACHE STRING "the paths to the scip libraries")
-set(SCIP_INCLUDE_DIRS "" CACHE STRING "the paths to the scip headers")
-set(LPSOLVE_LIBRARIES "" CACHE STRING "the paths to the lp_solve libraries")
-set(LPSOLVE_INCLUDE_DIRS "" CACHE STRING "the paths to the lp_solve headers")
+#set(CPLEX_LIBRARIES "" CACHE STRING "the paths to the cplex libraries")
+#set(CPLEX_INCLUDE_DIRS "" CACHE STRING "the paths to the cplex headers")
+#set(GUROBI_LIBRARIES "" CACHE STRING "the paths to the gurobi libraries")
+#set(GUROBI_INCLUDE_DIRS "" CACHE STRING "the paths to the gurobi headers")
 
 ###############################
 # Check if c++11 is supported #
