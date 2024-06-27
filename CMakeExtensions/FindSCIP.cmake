@@ -20,18 +20,21 @@ find_path(SCIP_INCLUDE_DIR scip/scip.h
 #message(STATUS "SCIP Headers: ${SCIP_INCLUDE_DIR}")
 
 find_library(SCIP_LIBRARY scip
-        HINTS ${SCIP_ROOT_DIR}/lib64
-        )
+     HINTS ${SCIP_ROOT_DIR}/lib64
+           ${SCIP_ROOT_DIR}/lib
+)
 #message(STATUS "SCIP Library: ${SCIP_LIBRARY}")
 
 find_library(SOPLEX_LIBRARY soplex
-        HINTS ${SCIP_ROOT_DIR}/lib64
-        )
+    HINTS ${SCIP_ROOT_DIR}/lib64
+          ${SCIP_ROOT_DIR}/lib
+)
 #message(STATUS "Soplex Library: ${SOPLEX_LIBRARY}")
 
 find_library(Z_LIBRARY z
-        HINTS ${SCIP_ROOT_DIR}/lib64
-        )
+    HINTS ${SCIP_ROOT_DIR}/lib64
+          ${SCIP_ROOT_DIR}/lib
+)
 #message(STATUS "Z Library: ${Z_LIBRARY}")
 
 include(FindPackageHandleStandardArgs)

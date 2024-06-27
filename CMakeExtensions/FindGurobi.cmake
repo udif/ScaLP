@@ -10,17 +10,16 @@ if(NOT GUROBI_ROOT_DIR)
     message(STATUS "Gurobi Root Dir not set by user.")
 else ()
     message(STATUS "Gurobi Root Dir set by user: " ${GUROBI_ROOT_DIR})
+    # Finds out which Gurobi Version is linked:
+    string(REGEX MATCH "[0-9]+" GUROBI_VERSION "${GUROBI_ROOT_DIR}")
+    string(SUBSTRING ${GUROBI_VERSION} 0 2 GUROBI_VERSION_SHORT_1)
+    string(SUBSTRING ${GUROBI_VERSION} 0 3 GUROBI_VERSION_SHORT_2)
 endif()
 
 unset(GUROBI_CPP_INCLUDE_DIR CACHE)
 unset(GUROBI_C_INCLUDE_DIR CACHE)
 unset(GUROBI_CPP_LIBRARY CACHE)
 unset(GUROBI_C_LIBRARY CACHE)
-
-# Finds out which Gurobi Version is linked:
-string(REGEX MATCH "[0-9]+" GUROBI_VERSION "${GUROBI_ROOT_DIR}")
-string(SUBSTRING ${GUROBI_VERSION} 0 2 GUROBI_VERSION_SHORT_1)
-string(SUBSTRING ${GUROBI_VERSION} 0 3 GUROBI_VERSION_SHORT_2)
 
 find_path(GUROBI_CPP_INCLUDE_DIR gurobi_c++.h
         HINTS ${GUROBI_ROOT_DIR}/include
