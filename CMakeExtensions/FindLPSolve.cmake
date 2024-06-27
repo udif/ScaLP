@@ -13,8 +13,8 @@ else ()
 endif()
 
 find_path(LPSOLVE_INCLUDE_DIR
-        NAMES lp_lib.h lpsolve/lp_lib.h
-        HINTS ${LPSOLVE_ROOT_DIR}/include ${LPSOLVE_ROOT_DIR}
+        NAMES lp_lib.h
+        HINTS {LPSOLVE_ROOT_DIR} ${LPSOLVE_ROOT_DIR}/include ${LPSOLVE_ROOT_DIR}/include/lpsolve
         )
 
 find_library(LPSOLVE_LIBRARY
