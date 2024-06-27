@@ -54,7 +54,7 @@ IF (SCIP_FOUND)
     ENDIF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
 ELSE()
     unset(USE_SCIP CACHE)
-    message(STATUS "Switching SCIP off")
+    message("SCIP was not found and is not used, if you want to use it, pass SCIP install directory by -DSCIP_ROOT_DIR=... or the individual lib and include directories by -DSCIP_LIBRARIES=... and -DSCIP_INCLUDE_DIRS=...  (Header: ${SCIP_H}, Libraries: ${SCIP_LIB} ${SOPLEX_LIB} ${Z_LIB})")
 ENDIF (SCIP_FOUND)
 
 mark_as_advanced(SCIP_INCLUDE_DIR SCIP_LIBRARY SOPLEX_LIBRARY Z_LIBRARY)

@@ -66,7 +66,7 @@ IF (GUROBI_FOUND)
     ENDIF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
 ELSE()
     unset(USE_GUROBI CACHE)
-    message(STATUS "Switching Gurobi off")
+    message("Gurobi was not found and is not used, if you want to use it, pass Gurobi install directory by -DGUROBI_ROOT_DIR=... or the individual lib and include directories by -DGUROBI_LIBRARIES=... and -DGUROBI_INCLUDE_DIRS=... (Header: ${GUROBI_H} ${GUROBI_CPP_H}, Libraries: ${GUROBI_LIB} ${GUROBI_CPP_LIB})")
 ENDIF (GUROBI_FOUND)
 
 mark_as_advanced(GUROBI_CPP_INCLUDE_DIR GUROBI_C_INCLUDE_DIR GUROBI_CPP_LIBRARY GUROBI_C_LIBRARY)
