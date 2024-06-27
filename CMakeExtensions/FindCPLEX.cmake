@@ -168,7 +168,7 @@ IF (CPLEX_FOUND)
         SET(CPLEX_LIBRARIES "${CPLEX_LIBRARIES};m;pthread")
     ENDIF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
 ELSE ()
-    message("CPLEX was not found and is not used, if you want to use it, pass CPLEX install directory by -DCPLEX_ROOT_DIR=... or the individual lib and include directories by -DCPLEX_LIBRARIES=... and -DCPLEX_INCLUDE_DIRS=... (Header: ${CPLEX_H} ${CONCERT_H}, Library: ${CPLEX_LIB} ${ILOCPLEX_LIB} ${CONCERT_LIB} ${M_LIB} ${PTHREAD_LIB})")
+    message("CPLEX was not found and is not used, if you want to use it, pass CPLEX install directory by -DCPLEX_ROOT_DIR=... or the individual lib and include directories by -DCPLEX_LIBRARIES=... and -DCPLEX_INCLUDE_DIRS=... (Header: ${CPLEX_INCLUDE_DIR} ${CPLEX_CONCERT_INCLUDE_DIR}, Library: ${CPLEX_LIBRARY} ${CPLEX_ILOCPLEX_LIBRARY} ${CPLEX_CONCERT_LIBRARY})")
     unset(USE_CPLEX CACHE)
 ENDIF (CPLEX_FOUND)
 

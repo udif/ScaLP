@@ -42,7 +42,7 @@ IF (LPSOLVE_FOUND)
     ENDIF (CMAKE_SYSTEM_NAME STREQUAL "Linux")
 ELSE ()
     unset(USE_LPSOLVE CACHE)
-    message("LPSOLVE was not found and is not used, if you want to use it, pass LPSOLVE install directory by -DLPSOLVE_ROOT_DIR=... or the individual lib and include directories by -DLPSOLVE_LIBRARIES=... and -DLPSOLVE_INCLUDE_DIRS=...  (Header: ${LPSOLVE_H}, Library: ${LPSOLVE_LIB})")
+    message("LPSOLVE was not found and is not used, if you want to use it, pass LPSOLVE install directory by -DLPSOLVE_ROOT_DIR=... or the individual lib and include directories by -DLPSOLVE_LIBRARIES=... and -DLPSOLVE_INCLUDE_DIRS=...  (Header: ${LPSOLVE_INCLUDE_DIR}, Library: ${LPSOLVE_LIBRARY})")
 ENDIF (LPSOLVE_FOUND)
 
 mark_as_advanced(LPSOLVE_INCLUDE_DIR LPSOLVE_LIBRARY)
