@@ -4,6 +4,10 @@ project (ScaLP)
 
 set(CMAKE_MACOSX_RPATH 1)
 
+if (LINUX)
+    set(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
+endif()
+
 # Syntax errors are fatal
 cmake_policy(SET CMP0010 NEW)
 
@@ -34,6 +38,7 @@ option(BUILD_TESTS "Build tests" OFF)
 option(BUILD_SCALP_EXECUTABLE "Build the scalp executable (no functionality yet)" ON)
 option(OLD_CXX_ABI "Build with an old C++-abi (activate if you get undefined references with '__cxx11')" OFF)
 option(EXPERIMENTAL_PARSER "Build with a experimental lp-parser" OFF)
+option(SOPLEX_DYN_LINK "Linking Soplex separately from SCIP" ON)
 
 #set(CPLEX_LIBRARIES "" CACHE STRING "the paths to the cplex libraries")
 #set(CPLEX_INCLUDE_DIRS "" CACHE STRING "the paths to the cplex headers")
@@ -118,6 +123,10 @@ add_library(ScaLP ${LIBRARY_TYPE}
   src/ScaLP/SolverBackend/SolverDynamic.cpp
   ${PARSER_SOURCES}
 )
+
+if (LINUX)
+    set_target_properties(ScaLP PROPERTIES INSTALL_RPATH ${CMAKE_INSTALL_PREFIX}/lib)
+endif()
 
 #####################
 # Backend-Libraries #
